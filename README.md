@@ -53,7 +53,7 @@ trunk check enable {linter}
 | CSS, SCSS       | [stylelint], [prettier]                                                                                                                  |
 | Cue             | [cue-fmt]                                                                                                                                |
 | Dart            | [dart]                                                                                                                                   |
-| Docker          | [hadolint], [checkov]                                                                                                                    |
+| Docker          | [checkov], [droast], [hadolint]                                                                                                          |
 | Dotenv          | [dotenv-linter]                                                                                                                          |
 | GitHub          | [actionlint], [pinact], [zizmor]                                                                                                         |
 | Go              | [gofmt], [gofumpt], [goimports], [gokart], [golangci-lint], [golines], [semgrep]                                                         |
@@ -118,6 +118,7 @@ trunk check enable {linter}
 [djlint]: https://github.com/Riverside-Healthcare/djlint#readme
 [dotenv-linter]: https://github.com/dotenv-linter/dotenv-linter#readme
 [dotnet-format]: https://github.com/dotnet/format#readme
+[droast]: https://github.com/immanuwell/dockerfile-roast#readme
 [dustilock]: https://github.com/Checkmarx/dustilock
 [eslint]: https://eslint.org/docs/latest/
 [flake8]: https://trunk.io/linters/python/flake8
