@@ -59,12 +59,17 @@ lint:
           enabled: false
 
         - name: analyze
-          output: regex
+          output: sarif
           # The JSON format reports absolute paths, so a batch can be analyzed in a single pass from
           # the project root rather than once per parent directory. The default format is explicitly
           # documented as unstable between releases.
           run_from: ${root_or_parent_with(analysis_options.yaml)}
-          parse_regex: '"code":"(?P<code>[^"]+)","severity":"(?P<severity>[A-Z]+)","type":"[A-Z_]+","location":\{"file":"(?P<path>[^"]+)","range":\{"start":\{"offset":\d+,"line":(?P<line>\d+),"column":(?P<col>\d+)\}.*?"problemMessage":"(?P<message>[^"]*)"'
           run: dart analyze --no-fatal-warnings --format=json ${target}
           success_codes: [0, 3]
           batch: true
+          read_output_from: stdout
+          # A JSON decoder, unlike a regex, handles escaped quotes and backslashes in paths and
+          # messages, and fails loudly instead of silently dropping a diagnostic.
+          parser:
+            runtime: python
+            run: python3 ${plugin}/linters/dart/dart_analyze_parser.py
