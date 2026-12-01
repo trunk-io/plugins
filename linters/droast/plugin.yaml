@@ -43,7 +43,8 @@ lint:
           list: ["${linter}"]
       issue_url_format: https://github.com/immanuwell/dockerfile-roast/blob/main/DOCS.md#{}
       known_good_version: 1.8.0
-      suggest_if: files_present
+      # Not part of the curated auto-enable list (see tests/repo_tests/config_check.test.ts)
+      suggest_if: never
       version_command:
         parse_regex: ${semver}
         run: droast --version
