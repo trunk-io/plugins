@@ -2216,6 +2216,17 @@
     "isSecurity": true
   },
   {
+    "file": "test_data/pubspec.lock",
+    "line": "4",
+    "message": "'http' before 0.13.3 vulnerable to header injection. Current version is vulnerable: 0.13.2. Patch available: upgrade to 0.13.3 or higher.",
+    "code": "GHSA-4rgh-jx4f-qfcq",
+    "level": "LEVEL_MEDIUM",
+    "linter": "osv-scanner",
+    "issueUrl": "https://osv.dev/GHSA-4rgh-jx4f-qfcq",
+    "targetType": "lockfile",
+    "isSecurity": true
+  },
+  {
     "file": "test_data/requirements.txt",
     "line": "1",
     "message": "Invalid-free in _dealloc. Current version of 'pillow' is vulnerable: 9.1.1.",
