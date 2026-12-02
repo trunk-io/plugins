@@ -182,7 +182,9 @@ jobs:
       # the model read, so a push during the run makes the approval stale
       # instead of covering code that nothing reviewed.
       - name: Approve if the review passed
-        if: steps.claude-review.outputs.structured_output != '' && fromJSON(steps.claude-review.outputs.structured_output).review_passed == true
+        if:
+          steps.claude-review.outputs.structured_output != '' &&
+          fromJSON(steps.claude-review.outputs.structured_output).review_passed == true
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         env:
           PR_NUMBER: ${{ github.event.pull_request.number }}
@@ -204,7 +206,9 @@ jobs:
       # A blocking finding gives a red check. This is a signal, not a gate: the
       # PR simply stays without this approval either way.
       - name: Fail if the review did not pass
-        if: steps.claude-review.outputs.structured_output != '' && fromJSON(steps.claude-review.outputs.structured_output).review_passed == false
+        if:
+          steps.claude-review.outputs.structured_output != '' &&
+          fromJSON(steps.claude-review.outputs.structured_output).review_passed == false
         run: |
           echo "::error::Claude review found blocking issues (review_passed=false). See the review comment on the PR."
           exit 1
