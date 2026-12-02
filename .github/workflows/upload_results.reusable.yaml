@@ -38,7 +38,7 @@ on:
         required: false
       TRUNK_DEBUGGER_TOKEN:
         required: false
-      TRUNK_ORG_PROD_TOKEN:
+      TRUNK_UPLOAD_API_KEY:
         required: false
 
 permissions:
@@ -215,7 +215,8 @@ jobs:
           append-args: ${{ needs.upload_test_results.outputs.reruns }} -- -u
           snyk-token: ${{ secrets.TRUNK_SNYK_TOKEN }}
           sourcery-token: ${{ secrets.TRUNK_SOURCERY_TOKEN }}
-          trunk-prod-token: ${{ secrets.TRUNK_ORG_PROD_TOKEN }}
+          trunk-prod-token: ${{ secrets.TRUNK_UPLOAD_API_KEY }}
+          test-collection-id: ${{ vars.TRUNK_TEST_COLLECTION_ID }}
           analytics-cli-version: ${{ vars.ANALYTICS_CLI_PRE_RELEASE_TEST_VERSION }}
         env:
           PLUGINS_TEST_UPDATE_SNAPSHOTS: "true"
