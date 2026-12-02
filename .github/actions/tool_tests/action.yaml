@@ -53,7 +53,7 @@ runs:
             sudo dpkg -i /tmp/debsuryorg-archive-keyring.deb
             echo "deb [signed-by=/usr/share/keyrings/debsuryorg-archive-keyring.gpg] https://packages.sury.org/php/ $(. /etc/os-release && echo "$VERSION_CODENAME") main" | sudo tee /etc/apt/sources.list.d/php.list >/dev/null
             sudo apt-get update
-            sudo apt install -y php8.2-fpm php8.2-xml php8.2-mbstring php8.2-curl
+            sudo apt install -y php8.4-fpm php8.4-xml php8.4-mbstring php8.4-curl
             ;;
           macOS)
             brew install php gnupg
