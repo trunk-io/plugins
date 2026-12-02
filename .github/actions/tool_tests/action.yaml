@@ -54,6 +54,9 @@ runs:
             echo "deb [signed-by=/usr/share/keyrings/debsuryorg-archive-keyring.gpg] https://packages.sury.org/php/ $(. /etc/os-release && echo "$VERSION_CODENAME") main" | sudo tee /etc/apt/sources.list.d/php.list >/dev/null
             sudo apt-get update
             sudo apt install -y php8.4-fpm php8.4-xml php8.4-mbstring php8.4-curl
+            # The runner image ships a newer PHP as the default `php`; use the one installed above.
+            sudo update-alternatives --set php /usr/bin/php8.4
+            php --version
             ;;
           macOS)
             brew install php gnupg
