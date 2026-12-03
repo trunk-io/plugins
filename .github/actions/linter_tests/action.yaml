@@ -30,8 +30,11 @@ inputs:
     description: Trunk v2 API key (trunk_v2_...) with the "Upload test results" permission
     required: false
   test-collection-id:
-    description: ID of the Trunk test collection to upload results to. Uploads are skipped if unset.
+    description:
+      ID of the Trunk test collection to upload results to. Not a secret. Uploads are skipped if
+      this is set to an empty string.
     required: false
+    default: L6rxKpAC
   analytics-cli-version:
     description: Analytics uploader CLI version; 'latest' uses the uploader's own resolution
     required: false

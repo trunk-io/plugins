@@ -157,7 +157,6 @@ jobs:
             ${{ needs.detect_changes.outputs.all-linters }} ${{
             needs.detect_changes.outputs.linters-files }}
           trunk-prod-token: ${{ secrets.TRUNK_UPLOAD_API_KEY }}
-          test-collection-id: ${{ vars.TRUNK_TEST_COLLECTION_ID }}
           analytics-cli-version: ${{ vars.ANALYTICS_CLI_PRE_RELEASE_TEST_VERSION }}
 
       - name: Linter Tests Latest
@@ -173,7 +172,6 @@ jobs:
           sourcery-token: ${{ secrets.TRUNK_SOURCERY_TOKEN }}
           append-args: ${{ needs.detect_changes.outputs.linters-files }}
           trunk-prod-token: ${{ secrets.TRUNK_UPLOAD_API_KEY }}
-          test-collection-id: ${{ vars.TRUNK_TEST_COLLECTION_ID }}
           analytics-cli-version: ${{ vars.ANALYTICS_CLI_PRE_RELEASE_TEST_VERSION }}
 
   tool_tests:
@@ -201,7 +199,6 @@ jobs:
             ${{ needs.detect_changes.outputs.all-tools }} ${{
             needs.detect_changes.outputs.tools-files }}
           trunk-prod-token: ${{ secrets.TRUNK_UPLOAD_API_KEY }}
-          test-collection-id: ${{ vars.TRUNK_TEST_COLLECTION_ID }}
           analytics-cli-version: ${{ vars.ANALYTICS_CLI_PRE_RELEASE_TEST_VERSION }}
 
   action_tests:
@@ -223,7 +220,6 @@ jobs:
             ${{ needs.detect_changes.outputs.all-actions }} ${{
             needs.detect_changes.outputs.actions-files }} --
           trunk-prod-token: ${{ secrets.TRUNK_UPLOAD_API_KEY }}
-          test-collection-id: ${{ vars.TRUNK_TEST_COLLECTION_ID }}
           analytics-cli-version: ${{ vars.ANALYTICS_CLI_PRE_RELEASE_TEST_VERSION }}
 
   trunk_check_runner:
@@ -273,7 +269,6 @@ jobs:
           cli-path: ${{ github.workspace }}\trunk.ps1
           append-args: ${{needs.detect_changes.outputs.linters-files }} -- --maxWorkers=5
           trunk-prod-token: ${{ secrets.TRUNK_UPLOAD_API_KEY }}
-          test-collection-id: ${{ vars.TRUNK_TEST_COLLECTION_ID }}
           analytics-cli-version: ${{ vars.ANALYTICS_CLI_PRE_RELEASE_TEST_VERSION }}
 
   # TODO(Tyler): Re-add Windows runners.
@@ -300,7 +295,6 @@ jobs:
           append-args: ${{needs.detect_changes.outputs.tools-files }} -- --maxWorkers=5
           cli-path: ${{ github.workspace }}\trunk.ps1
           trunk-prod-token: ${{ secrets.TRUNK_UPLOAD_API_KEY }}
-          test-collection-id: ${{ vars.TRUNK_TEST_COLLECTION_ID }}
           analytics-cli-version: ${{ vars.ANALYTICS_CLI_PRE_RELEASE_TEST_VERSION }}
 
   # Run repo healthcheck tests
