@@ -59,7 +59,13 @@ runs:
             php --version
             ;;
           macOS)
-            brew install php gnupg
+            # The `php` formula is 8.6, which paratest and other pinned PHP
+            # tools do not support. php@8.4 is keg-only, so put it on PATH
+            # ahead of the runner image's own php for the steps that follow.
+            brew install php@8.4 gnupg
+            echo "$(brew --prefix php@8.4)/bin" >> "$GITHUB_PATH"
+            export PATH="$(brew --prefix php@8.4)/bin:$PATH"
+            php --version
             ;;
           Windows)
             echo "PLATFORM_APPEND_ARGS=--maxWorkers=5" >> "$GITHUB_ENV"
