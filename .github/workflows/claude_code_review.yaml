@@ -9,10 +9,27 @@ name: Claude Code Review
 # reviewed. A fork PR receives no secrets, and a non-member PR should not get
 # an approval that branch protection may accept. Those PRs get no review and no
 # check: this workflow is not a required status.
+#
+# A PR that edits this file cannot be reviewed by the pull_request trigger; run
+# the workflow_dispatch below from the default branch instead.
 
 on:
   pull_request:
     types: [opened, synchronize, ready_for_review, reopened]
+  # Escape hatch. claude-code-action refuses to run when the PR's copy of its
+  # calling workflow differs from the copy on the default branch, so a PR that
+  # edits THIS file never gets a review from the pull_request trigger. Dispatch
+  # this workflow from the default branch to review such a PR by number. Only
+  # accounts with write access can dispatch a workflow, so this path is a
+  # deliberate act by someone the gates below would already trust. It does
+  # bypass them, including the fork check, so do not dispatch it at a fork PR
+  # unless you have read that PR's diff yourself.
+  workflow_dispatch:
+    inputs:
+      pr_number:
+        description: Number of the pull request to review
+        required: true
+        type: string
 
 permissions:
   contents: read
@@ -24,7 +41,7 @@ permissions:
   id-token: write
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || inputs.pr_number }}
   cancel-in-progress: true
 
 jobs:
@@ -32,7 +49,8 @@ jobs:
     name: Claude Review
     runs-on: ubuntu-latest
     timeout-minutes: 30
-    # Three gates, all required:
+    # On a pull_request, three gates, all required (a workflow_dispatch
+    # skips them; see the trigger's comment above):
     #   - head.repo: the branch lives in this repository. Only accounts with
     #     write access can push one, and a fork PR gets no secrets anyway.
     #   - author_association: MEMBER or OWNER. Bots that push branches here
@@ -42,11 +60,35 @@ jobs:
     #     an allowlist here.
     #   - head_ref: skip the merge queue's own candidate branches.
     if: >-
-      github.event.pull_request.head.repo.full_name == github.repository &&
-      contains(fromJSON('["MEMBER", "OWNER"]'), github.event.pull_request.author_association) &&
-      !startsWith(github.head_ref, 'trunk-merge/')
+      github.event_name == 'workflow_dispatch' || (github.event.pull_request.head.repo.full_name ==
+      github.repository && contains(fromJSON('["MEMBER", "OWNER"]'),
+      github.event.pull_request.author_association) && !startsWith(github.head_ref, 'trunk-merge/'))
 
     steps:
+      # One source of truth for the PR's number and commits, so the steps below
+      # read the same values whichever trigger fired.
+      - name: Resolve the pull request
+        id: pr
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.pull_request.number || inputs.pr_number }}
+        run: |
+          set -euo pipefail
+          # PR_NUMBER reaches a URL below, and on a dispatch it is free text.
+          case "$PR_NUMBER" in
+            '' | *[!0-9]*)
+              echo "::error::pr_number must be a positive integer, got '$PR_NUMBER'"
+              exit 1
+              ;;
+          esac
+          pr=$(gh api "repos/$REPO/pulls/$PR_NUMBER")
+          {
+            echo "number=$PR_NUMBER"
+            echo "base_sha=$(jq -er .base.sha <<<"$pr")"
+            echo "head_sha=$(jq -er .head.sha <<<"$pr")"
+          } >>"$GITHUB_OUTPUT"
+
       # Check out the BASE commit, never the PR. The working tree is what the
       # model reads for repository context (existing plugin.yaml files, tests,
       # the README table), and it must be code that is already on main. A
@@ -56,7 +98,7 @@ jobs:
       - name: Checkout the base commit
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
-          ref: ${{ github.event.pull_request.base.sha }}
+          ref: ${{ steps.pr.outputs.base_sha }}
           fetch-depth: 1
 
       - name: Claude review
@@ -66,7 +108,7 @@ jobs:
           anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
           prompt: |
             REPO: ${{ github.repository }}
-            PR NUMBER: ${{ github.event.pull_request.number }}
+            PR NUMBER: ${{ steps.pr.outputs.number }}
 
             Review this pull request to trunk-io/plugins, the repository of
             linter, formatter, tool and action definitions that the Trunk CLI
@@ -133,7 +175,7 @@ jobs:
 
             - Post a single PR comment summarizing the review, using exactly this
               command:
-              `gh pr comment ${{ github.event.pull_request.number }} --body "..."`.
+              `gh pr comment ${{ steps.pr.outputs.number }} --body "..."`.
               Do not use inline comments.
             - Do not start a line of the body with `#`. The tool guard refuses a
               quoted argument with a newline followed by `#`. Use bold text for
@@ -174,7 +216,7 @@ jobs:
       - name: Fail if the action produced no review
         if: steps.claude-review.outputs.structured_output == ''
         run: |
-          echo "::error::The review step exited 0 and produced no review. The usual cause is claude-code-action's workflow validation: the copy of this workflow in the PR differs from the copy on the default branch, so a PR that edits it needs a human review."
+          echo "::error::The review step exited 0 and produced no review. The usual cause is claude-code-action's workflow validation: the copy of this workflow in the PR differs from the copy on the default branch. Run this workflow from the default branch via workflow_dispatch with this PR's number, or review it by hand."
           exit 1
 
       # Submit the approval through the REST API, from github-actions[bot] via
@@ -187,8 +229,8 @@ jobs:
           fromJSON(steps.claude-review.outputs.structured_output).review_passed == true
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         env:
-          PR_NUMBER: ${{ github.event.pull_request.number }}
-          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          PR_NUMBER: ${{ steps.pr.outputs.number }}
+          HEAD_SHA: ${{ steps.pr.outputs.head_sha }}
         # Read both values from the environment. An Actions expression pastes
         # its value in before Node parses this script, so an expression here
         # would run as JavaScript.
