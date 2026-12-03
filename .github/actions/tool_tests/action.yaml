@@ -50,12 +50,25 @@ runs:
             sudo killall apt-get || true
             sudo rm /var/lib/apt/lists/lock || true
 
-            sudo add-apt-repository ppa:ondrej/php
+            # ppa:ondrej/php is frozen and has no PHP packages for newer Ubuntu releases.
+            # https://packages.sury.org/php/README.txt
+            curl -fsSLo /tmp/debsuryorg-archive-keyring.deb https://packages.sury.org/debsuryorg-archive-keyring.deb
+            sudo dpkg -i /tmp/debsuryorg-archive-keyring.deb
+            echo "deb [signed-by=/usr/share/keyrings/debsuryorg-archive-keyring.gpg] https://packages.sury.org/php/ $(. /etc/os-release && echo "$VERSION_CODENAME") main" | sudo tee /etc/apt/sources.list.d/php.list >/dev/null
             sudo apt-get update
-            sudo apt install -y php8.2-fpm php8.2-xml php8.2-mbstring php8.2-curl
+            sudo apt install -y php8.4-fpm php8.4-xml php8.4-mbstring php8.4-curl
+            # The runner image ships a newer PHP as the default `php`; use the one installed above.
+            sudo update-alternatives --set php /usr/bin/php8.4
+            php --version
             ;;
           macOS)
-            brew install php gnupg
+            # The `php` formula is 8.6, which paratest and other pinned PHP
+            # tools do not support. php@8.4 is keg-only, so put it on PATH
+            # ahead of the runner image's own php for the steps that follow.
+            brew install php@8.4 gnupg
+            echo "$(brew --prefix php@8.4)/bin" >> "$GITHUB_PATH"
+            export PATH="$(brew --prefix php@8.4)/bin:$PATH"
+            php --version
             ;;
           Windows)
             echo "PLATFORM_APPEND_ARGS=--maxWorkers=5" >> "$GITHUB_ENV"
