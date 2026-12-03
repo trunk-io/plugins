@@ -9,7 +9,7 @@ const preCheck = (driver: TrunkLintDriver) => {
   const currentContents = driver.readFile(trunkYamlPath);
   const newContents = currentContents.concat(`runtimes:
   enabled:
-    - rust@1.85.1
+    - rust@1.99.1
 `);
   driver.writeFile(trunkYamlPath, newContents);
 };
