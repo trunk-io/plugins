@@ -216,7 +216,6 @@ jobs:
           snyk-token: ${{ secrets.TRUNK_SNYK_TOKEN }}
           sourcery-token: ${{ secrets.TRUNK_SOURCERY_TOKEN }}
           trunk-prod-token: ${{ secrets.TRUNK_UPLOAD_API_KEY }}
-          test-collection-id: ${{ vars.TRUNK_TEST_COLLECTION_ID }}
           analytics-cli-version: ${{ vars.ANALYTICS_CLI_PRE_RELEASE_TEST_VERSION }}
         env:
           PLUGINS_TEST_UPDATE_SNAPSHOTS: "true"
