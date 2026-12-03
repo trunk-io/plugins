@@ -4,7 +4,7 @@ exports[`Testing linter ty test basic 1`] = `
 {
   "issues": [
     {
-      "code": "unresolved-import",
+      "code": "missing-module-member",
       "column": "1",
       "file": "test_data/basic.in.py",
       "issueClass": "ISSUE_CLASS_EXISTING",
@@ -22,7 +22,7 @@ exports[`Testing linter ty test basic 1`] = `
       "level": "LEVEL_LOW",
       "line": "15",
       "linter": "ty",
-      "message": "Revealed type: \`Unknown | Literal[1, ""]\`",
+      "message": "Revealed type: \`int | str\`",
       "targetType": "python",
     },
     {
@@ -37,6 +37,17 @@ exports[`Testing linter ty test basic 1`] = `
       "targetType": "python",
     },
     {
+      "code": "invalid-assignment",
+      "column": "1",
+      "file": "test_data/basic.in.py",
+      "issueClass": "ISSUE_CLASS_EXISTING",
+      "level": "LEVEL_HIGH",
+      "line": "18",
+      "linter": "ty",
+      "message": "Object of type \`float*\` is not assignable to attribute \`x\` of type \`int | str\`",
+      "targetType": "python",
+    },
+    {
       "code": "unresolved-reference",
       "column": "1",
       "file": "test_data/basic.in.py",
@@ -48,7 +59,7 @@ exports[`Testing linter ty test basic 1`] = `
       "targetType": "python",
     },
     {
-      "code": "unresolved-attribute",
+      "code": "missing-attribute",
       "column": "1",
       "file": "test_data/basic.in.py",
       "issueClass": "ISSUE_CLASS_EXISTING",
@@ -59,7 +70,7 @@ exports[`Testing linter ty test basic 1`] = `
       "targetType": "python",
     },
     {
-      "code": "invalid-return-type",
+      "code": "invalid-implicit-return",
       "column": "1",
       "file": "test_data/basic.in.py",
       "issueClass": "ISSUE_CLASS_EXISTING",
@@ -70,14 +81,14 @@ exports[`Testing linter ty test basic 1`] = `
       "targetType": "python",
     },
     {
-      "code": "invalid-return-type",
+      "code": "invalid-explicit-return",
       "column": "1",
       "file": "test_data/basic.in.py",
       "issueClass": "ISSUE_CLASS_EXISTING",
       "level": "LEVEL_HIGH",
       "line": "5",
       "linter": "ty",
-      "message": "Return type does not match returned value: Expected \`str\`, found \`int\`",
+      "message": "Return type does not match returned value: expected \`str\`, found \`int\`",
       "targetType": "python",
     },
     {
@@ -88,7 +99,7 @@ exports[`Testing linter ty test basic 1`] = `
       "level": "LEVEL_LOW",
       "line": "50",
       "linter": "ty",
-      "message": "Revealed type: \`int | None\`",
+      "message": "Revealed type: \`int\`",
       "targetType": "python",
     },
     {
@@ -103,17 +114,6 @@ exports[`Testing linter ty test basic 1`] = `
       "targetType": "python",
     },
     {
-      "code": "unsupported-operator",
-      "column": "1",
-      "file": "test_data/basic.in.py",
-      "issueClass": "ISSUE_CLASS_EXISTING",
-      "level": "LEVEL_HIGH",
-      "line": "51",
-      "linter": "ty",
-      "message": "Operator \`+\` is unsupported between objects of type \`int | None\` and \`Literal[1]\`",
-      "targetType": "python",
-    },
-    {
       "code": "revealed-type",
       "column": "1",
       "file": "test_data/basic.in.py",
@@ -121,7 +121,7 @@ exports[`Testing linter ty test basic 1`] = `
       "level": "LEVEL_LOW",
       "line": "53",
       "linter": "ty",
-      "message": "Revealed type: \`int | None\`",
+      "message": "Revealed type: \`int\`",
       "targetType": "python",
     },
     {
@@ -133,17 +133,6 @@ exports[`Testing linter ty test basic 1`] = `
       "line": "53",
       "linter": "ty",
       "message": "\`reveal_type\` used without importing it",
-      "targetType": "python",
-    },
-    {
-      "code": "unsupported-operator",
-      "column": "1",
-      "file": "test_data/basic.in.py",
-      "issueClass": "ISSUE_CLASS_EXISTING",
-      "level": "LEVEL_HIGH",
-      "line": "53",
-      "linter": "ty",
-      "message": "Operator \`+\` is unsupported between objects of type \`int | None\` and \`Literal[1]\`",
       "targetType": "python",
     },
   ],
