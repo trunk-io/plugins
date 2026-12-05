@@ -9,6 +9,8 @@ This parser reads `-f json1` on stdin, converts every column to the byte-based,
 tab-expanded column trunk expects, and prints the `-f json` array the CLI parses.
 """
 
+from __future__ import annotations  # `int | None` must not be evaluated on Python 3.9
+
 import json
 import sys
 
