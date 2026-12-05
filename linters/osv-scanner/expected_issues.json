@@ -2217,7 +2217,7 @@
   },
   {
     "file": "test_data/pubspec.lock",
-    "line": "4",
+    "line": "12",
     "message": "'http' before 0.13.3 vulnerable to header injection. Current version is vulnerable: 0.13.2. Patch available: upgrade to 0.13.3 or higher.",
     "code": "GHSA-4rgh-jx4f-qfcq",
     "level": "LEVEL_MEDIUM",

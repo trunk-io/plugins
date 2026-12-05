@@ -64,14 +64,17 @@ def find_package_line(lines, name: str, version: str) -> int:
 
     Most lockfiles put the version on the name line or the next one. A pubspec.lock
     entry puts it several lines down, inside the block indented under the name line,
-    so that block is searched as a fallback.
+    so that block is searched as a fallback. The fallback matches the whole key line,
+    because a package such as `fake_http` with the same version would otherwise
+    claim the finding for `http`.
     """
     for num, (line, nextline) in enumerate(pairwise(lines + [""]), 1):
         if name in line and (version in line or version in nextline):
             return num
 
+    keys = (f"{name}:", f'"{name}":')
     for index, line in enumerate(lines):
-        if name not in line:
+        if line.strip() not in keys:
             continue
         indent = len(line) - len(line.lstrip())
         for child in lines[index + 1 :]:
