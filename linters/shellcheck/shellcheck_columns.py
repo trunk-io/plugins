@@ -34,7 +34,8 @@ def main() -> int:
     cache: dict[str, list[str]] = {}
     col_cache: dict[tuple[str, int], list[int]] = {}
 
-    def convert(file: str, line: int, column: int) -> int:
+    def convert(file: str, line: int, column: int) -> int | None:
+        """Return the trunk column, or None when the source line cannot be read."""
         if file not in cache:
             try:
                 # newline="" keeps a literal \r inside a line; shellcheck splits on \n only.
@@ -43,11 +44,10 @@ def main() -> int:
                 ) as fh:
                     cache[file] = fh.read().split("\n")
             except OSError:
-                # Keep shellcheck's columns rather than fail the whole lint run.
                 cache[file] = []
         lines = cache[file]
         if not 1 <= line <= len(lines):
-            return column
+            return None
         key = (file, line)
         if key not in col_cache:
             col_cache[key] = trunk_columns(lines[line - 1])
@@ -56,11 +56,20 @@ def main() -> int:
 
     for c in comments:
         f = c["file"]
-        c["column"] = convert(f, c["line"], c["column"])
-        c["endColumn"] = convert(f, c["endLine"], c["endColumn"])
-        for r in (c.get("fix") or {}).get("replacements", []):
-            r["column"] = convert(f, r["line"], r["column"])
-            r["endColumn"] = convert(f, r["endLine"], r["endColumn"])
+        # The issue location is only displayed, so keep shellcheck's value if it cannot be converted.
+        c["column"] = convert(f, c["line"], c["column"]) or c["column"]
+        c["endColumn"] = convert(f, c["endLine"], c["endColumn"]) or c["endColumn"]
+        fix = c.get("fix")
+        if not fix:
+            continue
+        for r in fix.get("replacements", []):
+            start = convert(f, r["line"], r["column"])
+            end = convert(f, r["endLine"], r["endColumn"])
+            if start is None or end is None:
+                # An unconverted json1 column would edit the wrong bytes; drop the autofix.
+                c["fix"] = None  # shellcheck's own value for "no autofix"
+                break
+            r["column"], r["endColumn"] = start, end
     json.dump(comments, sys.stdout)
     return 0
 
