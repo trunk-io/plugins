@@ -36,7 +36,10 @@ def main() -> int:
     def convert(file: str, line: int, column: int) -> int:
         if file not in cache:
             try:
-                with open(file, encoding="utf-8", errors="surrogateescape") as fh:
+                # newline="" keeps a literal \r inside a line; shellcheck splits on \n only.
+                with open(
+                    file, encoding="utf-8", errors="surrogateescape", newline=""
+                ) as fh:
                     cache[file] = fh.read().split("\n")
             except OSError:
                 # Keep shellcheck's columns rather than fail the whole lint run.
