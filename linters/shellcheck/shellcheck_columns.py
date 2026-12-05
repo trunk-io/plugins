@@ -32,6 +32,7 @@ def main() -> int:
     raw = sys.stdin.read()
     comments = json.loads(raw)["comments"] if raw.strip() else []
     cache: dict[str, list[str]] = {}
+    col_cache: dict[tuple[str, int], list[int]] = {}
 
     def convert(file: str, line: int, column: int) -> int:
         if file not in cache:
@@ -47,7 +48,10 @@ def main() -> int:
         lines = cache[file]
         if not 1 <= line <= len(lines):
             return column
-        cols = trunk_columns(lines[line - 1])
+        key = (file, line)
+        if key not in col_cache:
+            col_cache[key] = trunk_columns(lines[line - 1])
+        cols = col_cache[key]
         return cols[min(column, len(cols)) - 1]
 
     for c in comments:
