@@ -59,12 +59,26 @@ def to_result_sarif(
     }
 
 
+def mapping_key(line: str):
+    """Return the key of a YAML line that opens a block (`key:`), or None.
+
+    Quotes around the key and a trailing comment are removed.
+    """
+    text = line.split(" #", 1)[0].strip()
+    if not text.endswith(":"):
+        return None
+    key = text[:-1].strip()
+    if len(key) >= 2 and key[0] == key[-1] and key[0] in "'\"":
+        key = key[1:-1]
+    return key
+
+
 def find_package_line(lines, name: str, version: str) -> int:
     """Return the 1-based line that declares the package, or 0 when none matches.
 
     Most lockfiles put the version on the name line or the next one. A pubspec.lock
     entry puts it several lines down, inside the block indented under the name line,
-    so that block is searched as a fallback. The fallback matches the whole key line,
+    so that block is searched as a fallback. The fallback compares the whole key,
     because a package such as `fake_http` with the same version would otherwise
     claim the finding for `http`.
     """
@@ -72,9 +86,8 @@ def find_package_line(lines, name: str, version: str) -> int:
         if name in line and (version in line or version in nextline):
             return num
 
-    keys = (f"{name}:", f'"{name}":')
     for index, line in enumerate(lines):
-        if line.strip() not in keys:
+        if mapping_key(line) != name:
             continue
         indent = len(line) - len(line.lstrip())
         for child in lines[index + 1 :]:
