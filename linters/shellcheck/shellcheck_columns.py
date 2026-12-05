@@ -35,8 +35,12 @@ def main() -> int:
 
     def convert(file: str, line: int, column: int) -> int:
         if file not in cache:
-            with open(file, encoding="utf-8", errors="surrogateescape") as fh:
-                cache[file] = fh.read().split("\n")
+            try:
+                with open(file, encoding="utf-8", errors="surrogateescape") as fh:
+                    cache[file] = fh.read().split("\n")
+            except OSError:
+                # Keep shellcheck's columns rather than fail the whole lint run.
+                cache[file] = []
         lines = cache[file]
         if not 1 <= line <= len(lines):
             return column
