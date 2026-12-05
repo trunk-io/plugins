@@ -59,6 +59,45 @@ def to_result_sarif(
     }
 
 
+def mapping_key(line: str):
+    """Return the key of a YAML line that opens a block (`key:`), or None.
+
+    Quotes around the key and a trailing comment are removed.
+    """
+    text = line.split(" #", 1)[0].strip()
+    if not text.endswith(":"):
+        return None
+    key = text[:-1].strip()
+    if len(key) >= 2 and key[0] == key[-1] and key[0] in "'\"":
+        key = key[1:-1]
+    return key
+
+
+def find_package_line(lines, name: str, version: str) -> int:
+    """Return the 1-based line that declares the package, or 0 when none matches.
+
+    Most lockfiles put the version on the name line or the next one. A pubspec.lock
+    entry puts it several lines down, inside the block indented under the name line,
+    so that block is searched as a fallback. The fallback compares the whole key,
+    because a package such as `fake_http` with the same version would otherwise
+    claim the finding for `http`.
+    """
+    for num, (line, nextline) in enumerate(pairwise(lines + [""]), 1):
+        if name in line and (version in line or version in nextline):
+            return num
+
+    for index, line in enumerate(lines):
+        if mapping_key(line) != name:
+            continue
+        indent = len(line) - len(line.lstrip())
+        for child in lines[index + 1 :]:
+            if child.strip() and len(child) - len(child.lstrip()) <= indent:
+                break
+            if version in child:
+                return index + 1
+    return 0
+
+
 def join_common_sets(lst):
     init_len = 0
     final_len = 1
@@ -127,16 +166,14 @@ def main(argv):
                 vuln_id = vuln["id"]
                 # <=1.34.0: summaries could have empty text
                 # >=1.35.0: summaries with empty text were removed
-                if "summary" in vuln and len(vuln["summary"]) > 0:
-                    message = vuln["summary"]
-                else:
-                    message = vuln["details"]
+                # An entry may also have neither text, so fall back to its id.
+                message = vuln.get("summary") or vuln.get("details") or vuln_id
 
                 # Put single quotes around package names to clarify that it's a package,
                 # but not if it's part of a bigger string
                 # e.g. the package "golang.org/x/sys" should not get quoted in the string "golang.org/x/sys/unix"
                 message = re.sub(
-                    f'(^|\s)({pkg["name"]})($|\s)',
+                    rf"(^|\s)({re.escape(pkg['name'])})($|\s)",
                     r"\1'\2'\3",
                     message,
                     flags=re.IGNORECASE,
@@ -163,21 +200,13 @@ def main(argv):
                 fixed_version = versions.get("fixed", None)
 
                 quoted_name = f" of '{pkg['name']}'"
-                description = f"{message}{'.' if message[-1] != '.' else ''} Current version{'' if pkg['name'] in message else quoted_name} is vulnerable: {pkg_version}."
+                description = f"{message}{'' if message.endswith('.') else '.'} Current version{'' if pkg['name'] in message else quoted_name} is vulnerable: {pkg_version}."
                 if fixed_version:
                     description += (
                         f" Patch available: upgrade to {fixed_version} or higher."
                     )
 
-                lineno = 0
-                for num, (line, nextline) in enumerate(
-                    pairwise(lockfiles[path] + [""]), 1
-                ):
-                    if pkg["name"] in line and (
-                        pkg["version"] in line or pkg["version"] in nextline
-                    ):
-                        lineno = num
-                        break
+                lineno = find_package_line(lockfiles[path], pkg["name"], pkg["version"])
                 alias_set = set(vuln.get("aliases", [])) | {vuln_id}
 
                 for alias in alias_set:
