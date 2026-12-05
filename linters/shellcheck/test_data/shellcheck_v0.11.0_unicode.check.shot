@@ -74,6 +74,78 @@ exports[`Testing linter shellcheck test unicode 1`] = `
       ],
       "targetType": "shell",
     },
+    {
+      "autofixOptions": [
+        {
+          "replacements": [
+            {
+              "filePath": "test_data/unicode.in.sh",
+              "length": "1",
+              "offset": "86",
+              "replacementText": "\${",
+            },
+            {
+              "filePath": "test_data/unicode.in.sh",
+              "offset": "95",
+              "replacementText": "}",
+            },
+          ],
+        },
+      ],
+      "code": "SC2250",
+      "column": "11",
+      "file": "test_data/unicode.in.sh",
+      "issueClass": "ISSUE_CLASS_EXISTING",
+      "issueUrl": "https://github.com/koalaman/shellcheck/wiki/SC2250",
+      "level": "LEVEL_LOW",
+      "line": "7",
+      "linter": "shellcheck",
+      "message": "Prefer putting braces around variable references even when not strictly required.",
+      "ranges": [
+        {
+          "filePath": "test_data/unicode.in.sh",
+          "length": "9",
+          "offset": "86",
+        },
+      ],
+      "targetType": "shell",
+    },
+    {
+      "autofixOptions": [
+        {
+          "replacements": [
+            {
+              "filePath": "test_data/unicode.in.sh",
+              "length": "1",
+              "offset": "100",
+              "replacementText": "\${",
+            },
+            {
+              "filePath": "test_data/unicode.in.sh",
+              "offset": "109",
+              "replacementText": "}",
+            },
+          ],
+        },
+      ],
+      "code": "SC2250",
+      "column": "25",
+      "file": "test_data/unicode.in.sh",
+      "issueClass": "ISSUE_CLASS_EXISTING",
+      "issueUrl": "https://github.com/koalaman/shellcheck/wiki/SC2250",
+      "level": "LEVEL_LOW",
+      "line": "7",
+      "linter": "shellcheck",
+      "message": "Prefer putting braces around variable references even when not strictly required.",
+      "ranges": [
+        {
+          "filePath": "test_data/unicode.in.sh",
+          "length": "9",
+          "offset": "100",
+        },
+      ],
+      "targetType": "shell",
+    },
   ],
   "lintActions": [
     {
