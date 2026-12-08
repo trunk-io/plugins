@@ -1,0 +1,53 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Testing linter brakeman test CUSTOM 1`] = `
+{
+  "issues": [
+    {
+      "code": "BRAKE0120",
+      "column": "1",
+      "file": "test_data/Gemfile.lock",
+      "issueClass": "ISSUE_CLASS_EXISTING",
+      "level": "LEVEL_HIGH",
+      "line": "105",
+      "linter": "brakeman",
+      "message": "Support for Rails 5.2.8.1 ended on 2022-06-01.",
+      "targetType": "ruby",
+    },
+    {
+      "code": "BRAKE0013",
+      "column": "1",
+      "file": "test_data/app/helpers/users_helper.rb",
+      "issueClass": "ISSUE_CLASS_EXISTING",
+      "level": "LEVEL_HIGH",
+      "line": "3",
+      "linter": "brakeman",
+      "message": "Parameter value evaluated as code.",
+      "targetType": "ruby",
+    },
+  ],
+  "lintActions": [
+    {
+      "command": "lint",
+      "fileGroupName": "ruby",
+      "linter": "brakeman",
+      "paths": [
+        "test_data",
+      ],
+      "verb": "TRUNK_VERB_CHECK",
+    },
+    {
+      "command": "lint",
+      "fileGroupName": "ruby",
+      "linter": "brakeman",
+      "paths": [
+        "test_data",
+      ],
+      "upstream": true,
+      "verb": "TRUNK_VERB_CHECK",
+    },
+  ],
+  "taskFailures": [],
+  "unformattedFiles": [],
+}
+`;
