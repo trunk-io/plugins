@@ -27,8 +27,14 @@ inputs:
     description: Token to login for sourcery test
     required: true
   trunk-prod-token:
-    description: Test analytics prod api token (org token)
+    description: Trunk v2 API key (trunk_v2_...) with the "Upload test results" permission
     required: false
+  test-collection-id:
+    description:
+      ID of the Trunk test collection to upload results to. Not a secret. Uploads are skipped if
+      this is set to an empty string.
+    required: false
+    default: L6rxKpAC
   analytics-cli-version:
     description: Analytics uploader CLI version; 'latest' uses the uploader's own resolution
     required: false
@@ -127,11 +133,14 @@ runs:
 
     - name: Upload prod results
       # TODO(Tyler): Add upload on Windows once the action supports it.
-      if: "!cancelled() && runner.os != 'Windows' && inputs.trunk-prod-token != ''"
-      uses: trunk-io/analytics-uploader@413ecdb8036c3698131a278a921c8481ffeec502 # v2.1.1      uses: trunk-io/analytics-uploader@v2.1.1
+      if:
+        "!cancelled() && runner.os != 'Windows' && inputs.trunk-prod-token != '' &&
+        inputs.test-collection-id != ''"
+      uses: trunk-io/analytics-uploader@6bc623e3c4b7a80d7a35badde2a8e8be1e78605d # v3.0.0
       with:
         junit-paths: junit.xml
         org-slug: trunk
+        test-collection-id: ${{ inputs.test-collection-id }}
         token: ${{ inputs.trunk-prod-token }}
         variant: ${{ runner.os }}
         cli-version: ${{ inputs.analytics-cli-version }}

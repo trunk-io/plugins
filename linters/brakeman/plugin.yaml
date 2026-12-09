@@ -5,7 +5,7 @@ tools:
       runtime: ruby
       package: brakeman
       shims: [brakeman]
-      known_good_version: 5.4.0
+      known_good_version: 8.1.1
 lint:
   definitions:
     - name: brakeman
@@ -30,7 +30,10 @@ lint:
       direct_configs: [brakeman.ignore]
       suggest_if: files_present
       tools: [brakeman]
-      known_good_version: 5.4.0
+      # Not 5.4.0: it needs `racc/parser`, which Ruby 3.3 dropped from the
+      # default gems, so it exits 255 with "cannot load such file -- racc/parser"
+      # against the ruby@3.3.14 the tests pin.
+      known_good_version: 8.1.1
       version_command:
         parse_regex: ${semver}
         run: brakeman --version
