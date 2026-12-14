@@ -43,7 +43,8 @@ lint:
           run: python3 ${plugin}/linters/pinact/pinact_run.py --upgrade ${target}
           success_codes: [0, 1, 2, 3]
           batch: true
-          cache_results: true
+          # New upstream releases can make unchanged workflow pins outdated.
+          cache_results: false
           is_security: true
           read_output_from: stdout
           disable_upstream: true
