@@ -35,6 +35,11 @@ lint:
           success_codes: [0]
           batch: false
           is_security: true
+          # grype reports paths as "/<basename>", which resolves outside the
+          # workspace; the parser restores the real path.
+          parser:
+            runtime: python
+            run: python3 ${plugin}/linters/grype/grype_to_sarif.py
       direct_configs:
         - .grype.yaml
         - .grype.yml
