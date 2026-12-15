@@ -96,7 +96,9 @@ runtimes:
     - go@1.21.0
     - node@22.16.0
     - python@3.10.17
-    - ruby@3.1.4
+    # Not 3.4.x: Ruby 3.4 dropped base64 from the default gems, and the
+    # rubocop/standardrb/brakeman versions pinned here predate that.
+    - ruby@3.3.14
 plugins:
   sources:
   - id: trunk
