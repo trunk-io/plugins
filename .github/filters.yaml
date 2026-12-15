@@ -15,11 +15,15 @@ all-linters:
   - runtimes/**
   - tests/driver/!(tool_driver.ts)
   - linters/plugin.yaml
+  # The setup step installs system packages the linter tests depend on.
+  - .github/actions/linter_tests/**
 
 all-tools:
   - *framework
   - runtimes/**
   - tests/driver/!(lint_driver.ts)
+  # The setup step installs system packages the tool tests depend on.
+  - .github/actions/tool_tests/**
 
 all-actions:
   - *framework
