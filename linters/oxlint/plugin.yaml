@@ -34,6 +34,8 @@ lint:
           run: oxfmt --write ${target}
           success_codes: [0]
           batch: true
+          # Same as oxlint: one start-up for many files.
+          max_batch_size: 1000
           cache_results: true
           formatter: true
           in_place: true
