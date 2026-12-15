@@ -26,8 +26,8 @@ lint:
           read_output_from: stdout
           batch: true
           # oxlint starts up and resolves config once per invocation and lints files in parallel
-          # itself, so pass it many files at once instead of the default 64.
-          max_batch_size: 1000
+          # itself, so pass it as many files as the command line allows instead of the default 64.
+          max_batch_size: -1
           cache_results: true
         - name: format
           output: rewrite
@@ -35,7 +35,7 @@ lint:
           success_codes: [0]
           batch: true
           # Same as oxlint: one start-up for many files.
-          max_batch_size: 1000
+          max_batch_size: -1
           cache_results: true
           formatter: true
           in_place: true
