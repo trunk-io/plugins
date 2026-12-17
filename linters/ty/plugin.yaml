@@ -1,7 +1,7 @@
 version: 0.1
 downloads:
   - name: ty
-    version: 0.0.1-alpha.1
+    version: 1.0.0
     downloads:
       - os:
           linux: unknown-linux-gnu
@@ -21,7 +21,7 @@ tools:
   definitions:
     - name: ty
       download: ty
-      known_good_version: 0.0.1-alpha.1
+      known_good_version: 1.0.0
       shims: [ty]
       health_checks:
         - command: ty --version
@@ -32,14 +32,14 @@ lint:
       description: A Python type checker
       files: [python, python-interface]
       tools: [ty]
-      known_good_version: 0.0.1-alpha.1
+      known_good_version: 1.0.0
       suggest_if: never
       commands:
         - name: check
           output: regex
           parse_regex:
-            ((?P<severity>.+)\[(?P<code>.+)\]
-            (?P<path>.+):(?P<line>\d+):(?P<column>\d+):\s*(?P<message>.*))
+            ((?P<path>.+):(?P<line>\d+):(?P<column>\d+):\s+(?P<severity>\w+)\[(?P<code>[^\]]+)\]
+            (?P<message>.*))
           run: ty check --output-format=concise ${target}
           success_codes: [0, 1]
           batch: true
