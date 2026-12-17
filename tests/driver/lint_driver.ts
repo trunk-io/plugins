@@ -94,7 +94,7 @@ runtimes:
   enabled:
     # required in order to query latest
     - go@1.21.0
-    - node@22.16.0
+    - node@22.18.0
     - python@3.10.17
     # Not 3.4.x: Ruby 3.4 dropped base64 from the default gems, and the
     # rubocop/standardrb/brakeman versions pinned here predate that.
