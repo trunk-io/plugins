@@ -43,6 +43,8 @@ lint:
           success_codes: [0]
   enabled:
     # enabled linters inherited from github.com/trunk-io/configs plugin
+    # configs v1.2.1 enables actionlint@1.7.10, which the kjanat fork (#1181) doesn't publish
+    - actionlint@1.17.0
     - pinact@4.0.0
     - ls-lint@2.3.1
     - pmd@7.18.0
