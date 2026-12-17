@@ -2,9 +2,9 @@ import { actionRunTest } from "tests";
 import { TrunkActionDriver } from "tests/driver";
 
 const preCheck = (driver: TrunkActionDriver) => {
-  // The action shells out to `terraform-docs`, so the tool's shim has to be on
-  // PATH inside the sandbox. The base trunk.yaml only enables the action; we
-  // append a `tools` block here.
+  // The action shells out to `terraform-docs`, which it finds in .trunk/tools
+  // once the tool is enabled and installed. The base trunk.yaml only enables
+  // the action; we append a `tools` block here.
   const trunkYamlPath = ".trunk/trunk.yaml";
   driver.writeFile(
     trunkYamlPath,
@@ -26,6 +26,9 @@ tools:
 };
 
 const testCallback = async (driver: TrunkActionDriver) => {
+  // Install the terraform-docs shim into .trunk/tools, where the action finds it.
+  await driver.runTrunk(["tools", "install"]);
+
   // Stage the new .tf file so the pre-commit hook's `git diff --cached`
   // picks it up and runs terraform-docs against modules/a.
   await driver.gitDriver?.add("modules/a/main.tf");
