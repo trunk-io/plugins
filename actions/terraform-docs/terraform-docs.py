@@ -11,11 +11,13 @@ It performs the following:
 """
 
 import os
+import shutil
 import subprocess  # trunk-ignore(bandit/B404)
 import sys
 
 TERRAFORM_EXTENSIONS = (".tf", ".tofu", ".tfvars")
-CONFIG_FILENAME = ".terraform-docs.yaml"
+# terraform-docs' own default is .terraform-docs.yml; accept both spellings.
+CONFIG_FILENAMES = (".terraform-docs.yml", ".terraform-docs.yaml")
 
 
 def run_command(cmd, cwd=None):
@@ -93,12 +95,32 @@ def get_changed_terraform_directories():
     return terraform_dirs_from_paths(paths)
 
 
+def find_terraform_docs(repo_root):
+    """
+    Locate the terraform-docs executable. Trunk actions run with the runtime's
+    PATH, which doesn't include trunk's tool shims, so fall back to the shim in
+    .trunk/tools when the tool is enabled in trunk.yaml.
+    """
+    return (
+        shutil.which("terraform-docs")
+        or shutil.which(
+            "terraform-docs", path=os.path.join(repo_root, ".trunk", "tools")
+        )
+        or "terraform-docs"
+    )
+
+
 def build_terraform_docs_cmd(repo_root):
     """Pick the terraform-docs invocation based on whether a config file exists."""
-    config_file_path = os.path.join(repo_root, CONFIG_FILENAME)
-    if os.path.exists(config_file_path):
-        return ["terraform-docs", "--config", config_file_path, "."]
-    return ["terraform-docs", "markdown-table", "."]
+    terraform_docs = find_terraform_docs(repo_root)
+    for config_filename in CONFIG_FILENAMES:
+        config_file_path = os.path.join(repo_root, config_filename)
+        if os.path.exists(config_file_path):
+            return [terraform_docs, "--config", config_file_path, "."]
+    # Without a config, write a markdown table into each module's README.md. The
+    # default "inject" mode keeps hand-written content and only replaces the
+    # section between the BEGIN_TF_DOCS/END_TF_DOCS markers.
+    return [terraform_docs, "markdown", "table", "--output-file", "README.md", "."]
 
 
 def find_unstaged_readmes(porcelain_output):
@@ -134,7 +156,12 @@ def main():
     for directory in sorted(terraform_dirs):
         print(f"terraform-docs: Updating documentation in {directory}")
         target = directory if directory != "." else repo_root
-        _return_code, _stdout, stderr = run_command(update_cmd, cwd=target)
+        return_code, _stdout, stderr = run_command(update_cmd, cwd=target)
+        if return_code != 0:
+            print(
+                f"terraform-docs error in {directory} (exit code {return_code}): {stderr}"
+            )
+            return 1
         if stderr:
             print(f"terraform-docs warning in {directory}: {stderr}", file=sys.stderr)
 
