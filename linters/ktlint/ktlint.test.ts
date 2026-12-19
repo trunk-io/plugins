@@ -5,13 +5,13 @@ import { TrunkLintDriver } from "tests/driver";
 const preCheck = (driver: TrunkLintDriver) => {
   driver.copyFileFromRoot(".editorconfig");
 
-  // Older versions of ktlint require an older jdk
+  // ktlint >=2.0.0 requires jdk >=17
   const trunkYamlPath = ".trunk/trunk.yaml";
   const currentContents = driver.readFile(trunkYamlPath);
   const newContents = currentContents.concat(`runtimes:
   definitions:
     - type: java
-      download: jdk-13
+      download: jdk-17
 `);
   driver.writeFile(trunkYamlPath, newContents);
 };
