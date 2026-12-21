@@ -208,6 +208,9 @@ jobs:
         run: echo "$PWD/node_modules/.bin" >> "$GITHUB_PATH"
 
       - name: Linter Tests Rerun Linux
+        # Tests that still fail after `-u` (task failures, overlap checks) must not stop the snapshots
+        # that were written from being proposed; otherwise one broken linter blocks them all.
+        continue-on-error: true
         uses: ./.github/actions/linter_tests
         with:
           linter-version: Latest
