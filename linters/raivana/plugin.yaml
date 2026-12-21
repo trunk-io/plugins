@@ -1,0 +1,38 @@
+version: 0.1
+tools:
+  definitions:
+    - name: raivana
+      runtime: python
+      package: raivana
+      shims: [raivana]
+      known_good_version: 0.3.4
+lint:
+  files:
+    - name: mcp-config
+      filenames:
+        - .mcp.json
+      regexes:
+        - (?:^|.*/)\.(?:cursor|vscode)/mcp\.json
+        - (?:^|.*/)\.gemini/settings\.json
+  definitions:
+    - name: raivana
+      files: [mcp-config]
+      tools: [raivana]
+      description: Finds MCP servers that together let an AI agent leak data (the lethal trifecta)
+      commands:
+        - name: lint
+          # Each file is checked as one client session; explicit paths skip the user-level configs.
+          run: raivana scan ${target} --sarif ${tmpfile}
+          output: sarif
+          read_output_from: tmp_file
+          success_codes: [0]
+          batch: true
+          cache_results: true
+          is_security: true
+      direct_configs:
+        - .raivana-ignore.yml
+      suggest_if: files_present
+      known_good_version: 0.3.4
+      version_command:
+        parse_regex: ${semver}
+        run: raivana --version
