@@ -1,0 +1,67 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Testing linter raivana test CUSTOM 1`] = `
+{
+  "issues": [
+    {
+      "code": "RVN001",
+      "column": "1",
+      "file": ".mcp.json",
+      "isSecurity": true,
+      "issueClass": "ISSUE_CLASS_EXISTING",
+      "level": "LEVEL_HIGH",
+      "line": "3",
+      "linter": "raivana",
+      "message": "Lethal trifecta (RVN-F312B1F9): fetch + filesystem loaded together in one Claude Code session give an agent private data, untrusted input and egress.",
+      "targetType": "mcp-config",
+    },
+    {
+      "code": "RVN005",
+      "column": "1",
+      "file": ".mcp.json",
+      "isSecurity": true,
+      "issueClass": "ISSUE_CLASS_EXISTING",
+      "level": "LEVEL_LOW",
+      "line": "4",
+      "linter": "raivana",
+      "message": "MCP server 'fetch' (Claude Code) runs mcp-server-fetch without a pinned version.",
+      "targetType": "mcp-config",
+    },
+    {
+      "code": "RVN001",
+      "column": "1",
+      "file": ".mcp.json",
+      "isSecurity": true,
+      "issueClass": "ISSUE_CLASS_EXISTING",
+      "level": "LEVEL_HIGH",
+      "line": "5",
+      "linter": "raivana",
+      "message": "Lethal trifecta (RVN-3C8B2C7B): playwright alone gives an agent in a Claude Code session private data, untrusted input and egress.",
+      "targetType": "mcp-config",
+    },
+  ],
+  "lintActions": [
+    {
+      "command": "lint",
+      "fileGroupName": "mcp-config",
+      "linter": "raivana",
+      "paths": [
+        ".mcp.json",
+      ],
+      "verb": "TRUNK_VERB_CHECK",
+    },
+    {
+      "command": "lint",
+      "fileGroupName": "mcp-config",
+      "linter": "raivana",
+      "paths": [
+        ".mcp.json",
+      ],
+      "upstream": true,
+      "verb": "TRUNK_VERB_CHECK",
+    },
+  ],
+  "taskFailures": [],
+  "unformattedFiles": [],
+}
+`;
