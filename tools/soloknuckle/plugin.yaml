@@ -1,0 +1,10 @@
+version: 0.1
+tools:
+  definitions:
+    - name: soloknuckle
+      runtime: node
+      package: soloknuckle
+      known_good_version: 1.3.6
+      shims:
+        - name: soloknuckle
+          target: soloknuckle
