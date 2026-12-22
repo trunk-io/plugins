@@ -4,6 +4,17 @@ import { LandingState } from "tests/types";
 
 linterCheckTest({ linterName: "trufflehog" });
 
+// The same secret on the same line of two files that are scanned in one batch.
+customLinterCheckTest({
+  linterName: "trufflehog",
+  testName: "same_secret_two_files",
+  args: "first.py second.py",
+  preCheck: (driver: TrunkLintDriver) => {
+    driver.copyFileFromRootTo("linters/trufflehog/test_data/secrets.in.py", "first.py");
+    driver.copyFileFromRootTo("linters/trufflehog/test_data/secrets.in.py", "second.py");
+  },
+});
+
 // Create secrets that exist both only in history, and also in the working tree.
 const preCheck = async (driver: TrunkLintDriver) => {
   if (driver.gitDriver) {
