@@ -43,12 +43,13 @@ secret_lineno_cache = {}
 file_cache = {}
 
 
-def find_line_number(secret, path):
+def find_line_number(secret, path, reported_line):
     if path not in file_cache:
-        file_cache[path] = open(path).readlines()
+        # trufflehog also reads files that are not UTF-8
+        file_cache[path] = open(path, encoding="utf-8", errors="replace").readlines()
 
-    if secret not in secret_lineno_cache:
-        secret_lineno_cache[secret] = []
+    # The same secret can be on the same line of two files
+    logged_linenos = secret_lineno_cache.setdefault((path, secret), [])
 
     secret_length = len(secret.splitlines())
     lines = file_cache[path]
@@ -56,11 +57,17 @@ def find_line_number(secret, path):
     for lineno, window in enumerate(sliding_window(lines, secret_length), 1):
         # trufflehog can report the same secret multiple times
         # if it truly appears multiple times, then we want to log different lines for each issue
-        if lineno in secret_lineno_cache[secret]:
+        if lineno in logged_linenos:
             continue
         if secret in "".join(window):
-            secret_lineno_cache[secret].append(lineno)
+            logged_linenos.append(lineno)
             return lineno
+
+    # trufflehog decodes text such as base64, so the secret may not be in the file as is.
+    # Use the line that trufflehog reports.
+    if reported_line not in logged_linenos and secret not in "".join(lines):
+        logged_linenos.append(reported_line)
+        return reported_line
     return None
 
 
@@ -85,8 +92,9 @@ def main(argv):
 
         if "Filesystem" in vuln_json["SourceMetadata"]["Data"]:
             secret = vuln_json["Raw"]
-            path = vuln_json["SourceMetadata"]["Data"]["Filesystem"]["file"]
-            line_number = find_line_number(secret, path)
+            filesystem = vuln_json["SourceMetadata"]["Data"]["Filesystem"]
+            path = filesystem["file"]
+            line_number = find_line_number(secret, path, filesystem.get("line", 0))
             # trufflehog can report the same secret multiple times
             # if the line number is None, then we've already logged this secret
             if line_number is None:

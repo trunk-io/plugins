@@ -1,0 +1,7 @@
+# The public test credentials from secrets.in.py, encoded as in a Kubernetes secret.
+apiVersion: v1
+kind: Secret
+metadata:
+  name: basic-auth
+data:
+  url: aHR0cHM6Ly9hZG1pbjphZG1pbkB0aGUtaW50ZXJuZXQuaGVyb2t1YXBwLmNvbS9iYXNpY19hdXRo
