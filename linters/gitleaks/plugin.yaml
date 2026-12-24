@@ -13,7 +13,9 @@ lint:
       description: Protect and discover secrets
       commands:
         - name: lint
-          run: gitleaks detect --no-git --source=${target} --exit-code=101 -f sarif -r "${tmpfile}"
+          # gitleaks only loads .gitleaks.toml when --source is a directory. The copy_targets
+          # sandbox holds just the target and its direct configs, so scan the sandbox root.
+          run: gitleaks detect --no-git --source=. --exit-code=101 -f sarif -r "${tmpfile}"
           output: sarif
           read_output_from: tmp_file
           success_codes: [0, 101]
