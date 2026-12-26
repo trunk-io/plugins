@@ -1,0 +1,10 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Testing formatter rustfmt test module 1`] = `
+"mod child;
+
+fn main() {
+    child::hello();
+}
+"
+`;
