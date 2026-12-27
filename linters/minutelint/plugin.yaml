@@ -33,7 +33,7 @@ lint:
           run: minutelint --format sarif ${target}
           success_codes: [0, 1]
           batch: true
-      suggest_if: files_present
+      suggest_if: config_present
       direct_configs: [.minutelint.yml]
       issue_url_format: https://kundan121.github.io/minutelint/rules/{}/
       known_good_version: 0.1.1
