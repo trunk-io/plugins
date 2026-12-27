@@ -1,0 +1,42 @@
+version: 0.1
+downloads:
+  - name: minutelint
+    downloads:
+      - os:
+          linux: linux
+          macos: darwin
+        cpu:
+          x86_64: amd64
+          arm_64: arm64
+        url: https://github.com/kundan121/minutelint/releases/download/v${version}/minutelint_${version}_${os}_${cpu}.tar.gz
+      - os:
+          windows: windows
+        cpu:
+          x86_64: amd64
+          arm_64: arm64
+        url: https://github.com/kundan121/minutelint/releases/download/v${version}/minutelint_${version}_${os}_${cpu}.zip
+tools:
+  definitions:
+    - name: minutelint
+      download: minutelint
+      shims: [minutelint]
+      known_good_version: 0.1.1
+lint:
+  definitions:
+    - name: minutelint
+      files: [github-workflow]
+      tools: [minutelint]
+      description: Finds GitHub Actions settings that waste CI minutes
+      commands:
+        - name: lint
+          output: sarif
+          run: minutelint --format sarif ${target}
+          success_codes: [0, 1]
+          batch: true
+      suggest_if: config_present
+      direct_configs: [.minutelint.yml]
+      issue_url_format: https://kundan121.github.io/minutelint/rules/{}/
+      known_good_version: 0.1.1
+      version_command:
+        parse_regex: ${semver}
+        run: minutelint --version
