@@ -1,0 +1,73 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Testing linter minutelint test CUSTOM 1`] = `
+{
+  "issues": [
+    {
+      "code": "ML002",
+      "column": "12",
+      "file": ".github/workflows/basic.in.yaml",
+      "issueClass": "ISSUE_CLASS_EXISTING",
+      "issueUrl": "https://kundan121.github.io/minutelint/rules/ML002/",
+      "level": "LEVEL_MEDIUM",
+      "line": "2",
+      "linter": "minutelint",
+      "message": "workflow runs on pull_request but has no concurrency group with cancel-in-progress: true
+
+Without a concurrency group that has cancel-in-progress: true, every push to a PR starts a new run while the old one keeps going and keeps billing.",
+      "targetType": "github-workflow",
+    },
+    {
+      "code": "ML003",
+      "column": "6",
+      "file": ".github/workflows/basic.in.yaml",
+      "issueClass": "ISSUE_CLASS_EXISTING",
+      "issueUrl": "https://kundan121.github.io/minutelint/rules/ML003/",
+      "level": "LEVEL_MEDIUM",
+      "line": "2",
+      "linter": "minutelint",
+      "message": "push runs on every branch and pull_request is also set, so commits on PR branches run twice; limit push to your default branch
+
+When push isn't limited to some branches, a commit pushed to a PR branch triggers both a push run and a pull_request run of the same code.",
+      "targetType": "github-workflow",
+    },
+    {
+      "code": "ML001",
+      "column": "3",
+      "file": ".github/workflows/basic.in.yaml",
+      "issueClass": "ISSUE_CLASS_EXISTING",
+      "issueUrl": "https://kundan121.github.io/minutelint/rules/ML001/",
+      "level": "LEVEL_MEDIUM",
+      "line": "4",
+      "linter": "minutelint",
+      "message": "job "test" has no timeout-minutes, so a stuck run can bill up to 360 minutes
+
+A job without timeout-minutes can run for 6 hours before GitHub kills it. A hung test or a stuck network call bills the whole time.",
+      "targetType": "github-workflow",
+    },
+  ],
+  "lintActions": [
+    {
+      "command": "lint",
+      "fileGroupName": "github-workflow",
+      "linter": "minutelint",
+      "paths": [
+        ".github/workflows/basic.in.yaml",
+      ],
+      "verb": "TRUNK_VERB_CHECK",
+    },
+    {
+      "command": "lint",
+      "fileGroupName": "github-workflow",
+      "linter": "minutelint",
+      "paths": [
+        ".github/workflows/basic.in.yaml",
+      ],
+      "upstream": true,
+      "verb": "TRUNK_VERB_CHECK",
+    },
+  ],
+  "taskFailures": [],
+  "unformattedFiles": [],
+}
+`;
