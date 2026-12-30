@@ -25,7 +25,7 @@ lint:
         - .gitleaks.config
         - .gitleaks.toml
         - .gitleaksignore
-      suggest_if: config_present
+      suggest_if: never
       known_good_version: 8.29.0
       known_bad_versions:
         - 8.10.0
