@@ -12,7 +12,7 @@ exports[`Testing linter raivana test CUSTOM 1`] = `
       "level": "LEVEL_HIGH",
       "line": "3",
       "linter": "raivana",
-      "message": "Lethal trifecta (RVN-F312B1F9): fetch + filesystem loaded together in one Claude Code session give an agent private data, untrusted input and egress.",
+      "message": "Lethal trifecta (RVN-ID): fetch + filesystem loaded together in one Claude Code session give an agent private data, untrusted input and egress.",
       "targetType": "mcp-config",
     },
     {
@@ -36,7 +36,7 @@ exports[`Testing linter raivana test CUSTOM 1`] = `
       "level": "LEVEL_HIGH",
       "line": "5",
       "linter": "raivana",
-      "message": "Lethal trifecta (RVN-3C8B2C7B): playwright alone gives an agent in a Claude Code session private data, untrusted input and egress.",
+      "message": "Lethal trifecta (RVN-ID): playwright alone gives an agent in a Claude Code session private data, untrusted input and egress.",
       "targetType": "mcp-config",
     },
   ],
