@@ -1,0 +1,53 @@
+version: 0.1
+downloads:
+  - name: betterleaks
+    downloads:
+      - os:
+          linux: linux
+          macos: darwin
+        cpu:
+          x86_64: x64
+          arm_64: arm64
+        url: https://github.com/betterleaks/betterleaks/releases/download/v${version}/betterleaks_${version}_${os}_${cpu}.tar.gz
+      - os: windows
+        cpu:
+          x86_64: x64
+          arm_64: arm64
+        url: https://github.com/betterleaks/betterleaks/releases/download/v${version}/betterleaks_${version}_windows_${cpu}.zip
+tools:
+  definitions:
+    - name: betterleaks
+      download: betterleaks
+      shims: [betterleaks]
+      known_good_version: 2.0.3
+lint:
+  definitions:
+    - name: betterleaks
+      files: [ALL]
+      tools: [betterleaks]
+      description: Fast secrets scanner, successor to gitleaks. Detection only, no provider calls
+      known_good_version: 2.0.3
+      suggest_if: config_present
+      direct_configs:
+        - .betterleaks.toml
+        - .betterleaksignore
+      commands:
+        - name: lint
+          output: sarif
+          # The wrapper runs `betterleaks fs` and prints a JSONL report; the parser converts it to SARIF.
+          run: python3 ${plugin}/linters/betterleaks/betterleaks_run.py ${target}
+          read_output_from: stdout
+          success_codes: [0, 101]
+          batch: true
+          cache_results: true
+          is_security: true
+          sandbox_type: copy_targets
+          parser:
+            runtime: python
+            run: python3 ${plugin}/linters/betterleaks/betterleaks_to_sarif.py
+      environment:
+        - name: PATH
+          list: ["${linter}", "${env.PATH}"]
+      version_command:
+        parse_regex: ${semver}
+        run: betterleaks version

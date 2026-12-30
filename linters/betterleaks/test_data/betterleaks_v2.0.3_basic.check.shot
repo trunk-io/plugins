@@ -1,0 +1,55 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Testing linter betterleaks test basic 1`] = `
+{
+  "issues": [
+    {
+      "code": "aws-access-token",
+      "column": "14",
+      "file": "test_data/basic.in.py",
+      "isSecurity": true,
+      "issueClass": "ISSUE_CLASS_EXISTING",
+      "level": "LEVEL_HIGH",
+      "line": "3",
+      "linter": "betterleaks",
+      "message": "aws-access-token has detected secret for file test_data/basic.in.py.",
+      "targetType": "ALL",
+    },
+    {
+      "code": "private-key",
+      "column": "18",
+      "file": "test_data/basic.in.py",
+      "isSecurity": true,
+      "issueClass": "ISSUE_CLASS_EXISTING",
+      "level": "LEVEL_HIGH",
+      "line": "5",
+      "linter": "betterleaks",
+      "message": "private-key has detected secret for file test_data/basic.in.py.",
+      "targetType": "ALL",
+    },
+  ],
+  "lintActions": [
+    {
+      "command": "lint",
+      "fileGroupName": "ALL",
+      "linter": "betterleaks",
+      "paths": [
+        "test_data/basic.in.py",
+      ],
+      "verb": "TRUNK_VERB_CHECK",
+    },
+    {
+      "command": "lint",
+      "fileGroupName": "ALL",
+      "linter": "betterleaks",
+      "paths": [
+        "test_data/basic.in.py",
+      ],
+      "upstream": true,
+      "verb": "TRUNK_VERB_CHECK",
+    },
+  ],
+  "taskFailures": [],
+  "unformattedFiles": [],
+}
+`;
