@@ -1,0 +1,131 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Testing linter droast test basic 1`] = `
+{
+  "issues": [
+    {
+      "code": "DF020",
+      "column": "1",
+      "file": "test_data/basic.in.Dockerfile",
+      "issueClass": "ISSUE_CLASS_EXISTING",
+      "issueUrl": "https://github.com/immanuwell/dockerfile-roast/blob/main/DOCS.md#DF020",
+      "level": "LEVEL_LOW",
+      "line": "1",
+      "linter": "droast",
+      "message": "No USER declared in the final stage — the runtime user depends on the base image",
+      "targetType": "docker",
+    },
+    {
+      "code": "DF036",
+      "column": "1",
+      "file": "test_data/basic.in.Dockerfile",
+      "issueClass": "ISSUE_CLASS_EXISTING",
+      "issueUrl": "https://github.com/immanuwell/dockerfile-roast/blob/main/DOCS.md#DF036",
+      "level": "LEVEL_LOW",
+      "line": "1",
+      "linter": "droast",
+      "message": "No CMD or ENTRYPOINT declared in the final stage — the default command depends on the base image",
+      "targetType": "docker",
+    },
+    {
+      "code": "DF028",
+      "column": "1",
+      "file": "test_data/basic.in.Dockerfile",
+      "issueClass": "ISSUE_CLASS_EXISTING",
+      "issueUrl": "https://github.com/immanuwell/dockerfile-roast/blob/main/DOCS.md#DF028",
+      "level": "LEVEL_MEDIUM",
+      "line": "2",
+      "linter": "droast",
+      "message": "apt-get update in a separate RUN from apt-get install causes cache poisoning",
+      "ranges": [
+        {
+          "filePath": "test_data/basic.in.Dockerfile",
+          "length": "18",
+          "offset": "18",
+        },
+      ],
+      "targetType": "docker",
+    },
+    {
+      "code": "DF005",
+      "column": "1",
+      "file": "test_data/basic.in.Dockerfile",
+      "issueClass": "ISSUE_CLASS_EXISTING",
+      "issueUrl": "https://github.com/immanuwell/dockerfile-roast/blob/main/DOCS.md#DF005",
+      "level": "LEVEL_LOW",
+      "line": "3",
+      "linter": "droast",
+      "message": "apt-get install without pinned package versions",
+      "ranges": [
+        {
+          "filePath": "test_data/basic.in.Dockerfile",
+          "length": "32",
+          "offset": "37",
+        },
+      ],
+      "targetType": "docker",
+    },
+    {
+      "code": "DF016",
+      "column": "1",
+      "file": "test_data/basic.in.Dockerfile",
+      "issueClass": "ISSUE_CLASS_EXISTING",
+      "issueUrl": "https://github.com/immanuwell/dockerfile-roast/blob/main/DOCS.md#DF016",
+      "level": "LEVEL_LOW",
+      "line": "3",
+      "linter": "droast",
+      "message": "apt-get install without --no-install-recommends installs extra packages",
+      "ranges": [
+        {
+          "filePath": "test_data/basic.in.Dockerfile",
+          "length": "32",
+          "offset": "37",
+        },
+      ],
+      "targetType": "docker",
+    },
+    {
+      "code": "DF004",
+      "column": "5",
+      "file": "test_data/basic.in.Dockerfile",
+      "issueClass": "ISSUE_CLASS_EXISTING",
+      "issueUrl": "https://github.com/immanuwell/dockerfile-roast/blob/main/DOCS.md#DF004",
+      "level": "LEVEL_MEDIUM",
+      "line": "3",
+      "linter": "droast",
+      "message": "apt cache not cleaned after install — adds unnecessary layer size",
+      "ranges": [
+        {
+          "filePath": "test_data/basic.in.Dockerfile",
+          "length": "15",
+          "offset": "41",
+        },
+      ],
+      "targetType": "docker",
+    },
+  ],
+  "lintActions": [
+    {
+      "command": "lint",
+      "fileGroupName": "docker",
+      "linter": "droast",
+      "paths": [
+        "test_data/basic.in.Dockerfile",
+      ],
+      "verb": "TRUNK_VERB_CHECK",
+    },
+    {
+      "command": "lint",
+      "fileGroupName": "docker",
+      "linter": "droast",
+      "paths": [
+        "test_data/basic.in.Dockerfile",
+      ],
+      "upstream": true,
+      "verb": "TRUNK_VERB_CHECK",
+    },
+  ],
+  "taskFailures": [],
+  "unformattedFiles": [],
+}
+`;

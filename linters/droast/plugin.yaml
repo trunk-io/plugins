@@ -1,0 +1,49 @@
+version: 0.1
+downloads:
+  - name: droast
+    version: 1.8.0
+    executable: true
+    downloads:
+      - os: linux
+        cpu: x86_64
+        url: https://github.com/immanuwell/dockerfile-roast/releases/download/${version}/droast-linux-x86_64
+      - os: linux
+        cpu: arm_64
+        url: https://github.com/immanuwell/dockerfile-roast/releases/download/${version}/droast-linux-arm64
+      - os: macos
+        cpu: x86_64
+        url: https://github.com/immanuwell/dockerfile-roast/releases/download/${version}/droast-macos-x86_64
+      - os: macos
+        cpu: arm_64
+        url: https://github.com/immanuwell/dockerfile-roast/releases/download/${version}/droast-macos-arm64
+      - os: windows
+        cpu: x86_64
+        url: https://github.com/immanuwell/dockerfile-roast/releases/download/${version}/droast-windows-x86_64.exe
+tools:
+  definitions:
+    - name: droast
+      download: droast
+      shims: [droast]
+      known_good_version: 1.8.0
+lint:
+  definitions:
+    - name: droast
+      files: [docker]
+      tools: [droast]
+      description: Opinionated Dockerfile linter
+      commands:
+        - name: lint
+          run: droast --format sarif ${target}
+          output: sarif
+          success_codes: [0, 1]
+          cache_results: true
+      run_timeout: 1m
+      environment:
+        - name: PATH
+          list: ["${linter}"]
+      issue_url_format: https://github.com/immanuwell/dockerfile-roast/blob/main/DOCS.md#{}
+      known_good_version: 1.8.0
+      suggest_if: files_present
+      version_command:
+        parse_regex: ${semver}
+        run: droast --version
