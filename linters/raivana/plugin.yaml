@@ -5,7 +5,7 @@ tools:
       runtime: python
       package: raivana
       shims: [raivana]
-      known_good_version: 0.3.22
+      known_good_version: 0.3.23
 lint:
   files:
     - name: mcp-config
@@ -32,7 +32,7 @@ lint:
       direct_configs:
         - .raivana-ignore.yml
       suggest_if: files_present
-      known_good_version: 0.3.22
+      known_good_version: 0.3.23
       version_command:
         parse_regex: ${semver}
         run: raivana --version
