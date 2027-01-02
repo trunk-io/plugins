@@ -1,0 +1,74 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Testing linter ryl test basic 1`] = `
+{
+  "issues": [
+    {
+      "code": "commas",
+      "column": "13",
+      "file": "test_data/basic.in.yaml",
+      "issueClass": "ISSUE_CLASS_EXISTING",
+      "issueUrl": "https://ryl-docs.pages.dev/rules/commas/",
+      "level": "LEVEL_HIGH",
+      "line": "1",
+      "linter": "ryl",
+      "message": "too many spaces after comma",
+      "targetType": "yaml",
+    },
+    {
+      "code": "truthy",
+      "column": "10",
+      "file": "test_data/basic.in.yaml",
+      "issueClass": "ISSUE_CLASS_EXISTING",
+      "issueUrl": "https://ryl-docs.pages.dev/rules/truthy/",
+      "level": "LEVEL_MEDIUM",
+      "line": "2",
+      "linter": "ryl",
+      "message": "truthy value should be one of [false, true]",
+      "targetType": "yaml",
+    },
+  ],
+  "lintActions": [
+    {
+      "command": "fmt",
+      "fileGroupName": "yaml",
+      "linter": "ryl",
+      "paths": [
+        "test_data/basic.in.yaml",
+      ],
+      "verb": "TRUNK_VERB_FMT",
+    },
+    {
+      "command": "lint",
+      "fileGroupName": "yaml",
+      "linter": "ryl",
+      "paths": [
+        "test_data/basic.in.yaml",
+      ],
+      "verb": "TRUNK_VERB_CHECK",
+    },
+    {
+      "command": "lint",
+      "fileGroupName": "yaml",
+      "linter": "ryl",
+      "paths": [
+        "test_data/basic.in.yaml",
+      ],
+      "upstream": true,
+      "verb": "TRUNK_VERB_CHECK",
+    },
+  ],
+  "taskFailures": [],
+  "unformattedFiles": [
+    {
+      "column": "1",
+      "file": "test_data/basic.in.yaml",
+      "issueClass": "ISSUE_CLASS_UNFORMATTED",
+      "level": "LEVEL_HIGH",
+      "line": "1",
+      "linter": "ryl",
+      "message": "Incorrect formatting, autoformat by running 'trunk fmt'",
+    },
+  ],
+}
+`;
