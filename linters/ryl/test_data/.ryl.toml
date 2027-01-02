@@ -1,0 +1,3 @@
+[lint.rules]
+commas = "enable"
+truthy = { level = "warning" }

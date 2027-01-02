@@ -1,0 +1,60 @@
+version: 0.1
+downloads:
+  - name: ryl
+    downloads:
+      - os:
+          linux: unknown-linux-gnu
+          macos: apple-darwin
+        cpu:
+          x86_64: x86_64
+          arm_64: aarch64
+        url: https://github.com/owenlamont/ryl/releases/download/v${version}/ryl-${cpu}-${os}.tar.gz
+      - os: windows
+        cpu:
+          x86_64: x86_64
+          arm_64: aarch64
+        url: https://github.com/owenlamont/ryl/releases/download/v${version}/ryl-${cpu}-pc-windows-msvc.zip
+tools:
+  definitions:
+    - name: ryl
+      download: ryl
+      known_good_version: 0.32.0
+      shims: [ryl]
+      health_checks:
+        - command: ryl --version
+          parse_regex: ${semver}
+lint:
+  definitions:
+    - name: ryl
+      files: [yaml]
+      tools: [ryl]
+      description: A fast YAML linter and formatter written in Rust
+      commands:
+        - name: lint
+          output: regex
+          parse_regex:
+            "(?P<path>.*?):(?P<line>\\d+):(?P<col>\\d+): \\[(?P<severity>error|warning)\\]
+            (?P<message>.*) \\((?P<code>[a-z-]+)\\)"
+          run: ryl check --output-format parsable --output-file - ${target}
+          success_codes: [0, 1]
+          batch: true
+          cache_results: true
+          read_output_from: stdout
+        - name: fmt
+          output: rewrite
+          run: ryl format ${target}
+          success_codes: [0]
+          batch: true
+          cache_results: true
+          formatter: true
+          in_place: true
+      # ryl enables no rules without a configuration
+      suggest_if: config_present
+      direct_configs:
+        - .ryl.toml
+        - ryl.toml
+      issue_url_format: https://ryl-docs.pages.dev/rules/{}/
+      known_good_version: 0.32.0
+      version_command:
+        parse_regex: ${semver}
+        run: ryl --version

@@ -92,7 +92,7 @@ trunk check enable {linter}
 | Typescript      | [deno], [eslint], [oxlint], [prettier], [rome], [semgrep]                                                                                |
 | TOML            | [taplo], [toml-tidy]                                                                                                                     |
 | Typescript      | [deno], [eslint], [prettier], [rome], [semgrep]                                                                                          |
-| YAML            | [prettier], [semgrep], [yamlfmt], [yamllint]                                                                                             |
+| YAML            | [prettier], [ryl], [semgrep], [yamlfmt], [yamllint]                                                                                      |
 
 [actionlint]: https://trunk.io/linters/infra/actionlint
 [ansible-lint]: https://github.com/ansible/ansible-lint#readme
@@ -174,6 +174,7 @@ trunk check enable {linter}
 [ruff]: https://trunk.io/linters/python/ruff
 [rufo]: https://github.com/ruby-formatter/rufo#readme
 [rustfmt]: https://github.com/rust-lang/rustfmt#readme
+[ryl]: https://github.com/owenlamont/ryl#readme
 [scalafmt]: https://github.com/scalameta/scalafmt#readme
 [semgrep]: https://github.com/returntocorp/semgrep#readme
 [shellcheck]: https://trunk.io/linters/shell/shellcheck
